@@ -15,7 +15,7 @@ def setup_database():
             description TEXT
         )
     ''')
-    conn.commit() # Save the changes
+    conn.commit() 
 
 def add_expense():
     print("\n--- Add New Expense ---")
@@ -24,7 +24,7 @@ def add_expense():
     amount = float(input("Enter Amount: "))
     description = input("Enter a short description: ")
     
-    # 3. INSERT data into the table
+    
     cursor.execute('''
         INSERT INTO expenses (date, category, amount, description)
         VALUES (?, ?, ?, ?)
@@ -35,7 +35,7 @@ def add_expense():
 
 def view_expenses():
     print("\n--- All Expenses ---")
-    # 4. SELECT all data
+    
     cursor.execute('SELECT * FROM expenses')
     rows = cursor.fetchall()
     
@@ -50,7 +50,7 @@ def view_expenses():
 
 def view_summary():
     print("\n--- Expense Summary by Category ---")
-    # 5. Use SQL math (SUM) and GROUP BY to calculate totals
+   
     cursor.execute('''
         SELECT category, SUM(amount) FROM expenses
         GROUP BY category
@@ -70,12 +70,11 @@ def delete_expense():
     print("\n--- Delete Expense ---")
     expense_id = input("Enter the ID of the expense to delete: ")
     
-    # 6. DELETE data based on ID
+  
     cursor.execute('DELETE FROM expenses WHERE id = ?', (expense_id,))
     conn.commit()
     
-    # cursor.rowcount tells us how many rows were affected by the last command
-    if cursor.rowcount > 0:
+   
         print(f"Success: Expense ID {expense_id} has been deleted.")
     else:
         print("Error: Expense ID not found.")
@@ -105,7 +104,7 @@ def main():
             delete_expense()
         elif choice == '5':
             print("Closing database connection... Goodbye!")
-            conn.close() # Always close the database when done
+            conn.close() 
             break
         else:
             print("Invalid choice. Please try again.")
